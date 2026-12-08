@@ -1,0 +1,10 @@
+[submodule "thirdparty/RoboEval"]
+	path = thirdparty/RoboEval
+	url = https://github.com/robo-commons/RoboEval.git
+	branch = main
+[submodule "thirdparty/LIBERO"]
+	path = thirdparty/LIBERO
+	url = https://github.com/Lifelong-Robot-Learning/LIBERO.git
+[submodule "thirdparty/molmospaces"]
+	path = thirdparty/molmospaces
+	url = https://github.com/allenai/molmospaces.git

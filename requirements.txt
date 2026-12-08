@@ -1,0 +1,14 @@
+# RoboCommons runtime only; native frameworks own their simulation dependencies.
+# Install in the selected framework environment. Use its constraints when resolving
+# both packages; unpinned requirements alone do not prevent dependency upgrades.
+mujoco
+numpy
+scipy
+pyyaml
+pydantic>=2,<3
+pyquaternion
+trimesh
+imageio
+opencv-python
+mcp<2  # The server uses the MCP 1.x tool-registration API.
+jsonschema>=4.20.0  # Already required by MCP; shared input/output boundary validation.

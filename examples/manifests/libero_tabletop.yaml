@@ -1,0 +1,28 @@
+# A smaller LIBERO kitchen table: a basket, a bowl and three grocery items,
+# all native LIBERO objects. Success is checked with LIBERO's own BDDL goals.
+#
+#   conda activate robocommons-libero
+#   robocommons-author --domain examples/manifests/libero_tabletop.yaml --check
+
+name: example_libero_tabletop
+framework: libero
+description: LIBERO kitchen table with a basket, a bowl and three grocery items.
+
+assets:
+  - class: kitchen_table
+    role: surface
+  - class: Basket
+    role: container
+  - class: AkitaBlackBowl
+    role: container
+  - class: Ketchup
+    role: prop
+  - class: Milk
+    role: prop
+  - class: AlphabetSoup
+    role: prop
+
+workspace:
+  x_range: [-0.30, 0.30]
+  y_range: [-0.40, 0.40]
+  reference_frame: table_top

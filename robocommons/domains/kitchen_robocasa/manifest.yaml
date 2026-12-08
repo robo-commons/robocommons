@@ -1,0 +1,64 @@
+# RoboCasa kitchen domain using native scene presets and donor MJCF paths.
+
+name: kitchen_robocasa
+display_name: RoboCasa preset kitchen
+description: |
+  Kitchen manipulation in a RoboCasa native kitchen preset (robosuite.make
+  Kitchen) with its native fixtures (counters, island, sink, microwave, stove,
+  cabinets) and movable props composed from declared donor MJCFs; placement and
+  judging run on the measured layer.
+
+preset: layout7-style4
+robot: PandaOmron
+metadata:
+  framework_env_class: robocasa.environments.kitchen.kitchen:Kitchen
+  framework_example_roots:
+    - ./examples
+  framework_prop_classes:
+    - robocasa.models.objects.objects:MJCFObject
+  framework_surface_class: robocasa.models.fixtures.counter:Counter
+
+assets:
+  - class: counter
+    role: surface
+  - class: Tray
+    role: prop
+    xml_path: roboeval/envs/xmls/props/breakfast_tray/wood_tray.xml
+  - class: Plate
+    role: prop
+    xml_path: roboeval/envs/xmls/props/plate/plate.xml
+  - class: Mug
+    role: prop
+    xml_path: roboeval/envs/xmls/props/mug/mug.xml
+  - class: Apple
+    role: prop
+    xml_path: roboeval/envs/xmls/props/apple/apple.xml
+  - class: Toaster
+    role: prop
+    xml_path: roboeval/envs/xmls/partnet/toaster/mobility.xml
+  - class: Banana
+    role: prop
+    xml_path: roboeval/envs/xmls/ycb/011_banana/model.xml
+  - class: CrackerBox
+    role: prop
+    xml_path: roboeval/envs/xmls/ycb/003_cracker_box/model.xml
+  - class: TomatoSoupCan
+    role: prop
+    xml_path: roboeval/envs/xmls/ycb/005_tomato_soup_can/model.xml
+  - class: MustardBottle
+    role: prop
+    xml_path: roboeval/envs/xmls/ycb/006_mustard_bottle/model.xml
+  - class: Bowl
+    role: prop
+    xml_path: roboeval/envs/xmls/ycb/024_bowl/model.xml
+  - class: Sponge
+    role: tool
+    xml_path: roboeval/envs/xmls/ycb/026_sponge/model.xml
+  - class: Microwave
+    role: prop
+    xml_path: roboeval/envs/xmls/partnet/microwave/mobility.xml
+
+workspace:
+  x_range: null
+  y_range: null
+  reference_frame: table_top

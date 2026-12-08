@@ -1,0 +1,16 @@
+# Generation/evaluation runtime, not LIBERO's optional policy-training stack.
+# Python 3.10. LIBERO's nested package layout needs a compat-mode editable install.
+-e ./thirdparty/LIBERO --config-settings editable_mode=compat
+-e .
+robosuite==1.4.0
+mujoco==2.3.7
+numpy==1.26.4
+opencv-python==4.11.0.86
+bddl==1.0.1
+# Imported by robosuite 1.4.0 and bddl 1.0.1 but not declared by them.
+termcolor==3.3.0
+future==0.18.2
+gym==0.25.2
+cloudpickle
+matplotlib
+easydict

@@ -1,0 +1,33 @@
+# MolmoSpaces FloorPlan1 kitchen: native fixtures (counter, sink, microwave)
+# bound by name, plus a banana loaded from MolmoSpaces' Objaverse library.
+# Relative xml_path values resolve against the MolmoSpaces asset folder.
+#
+#   conda activate robocommons-molmo
+#   python scripts/install_molmospaces_assets.py examples/manifests/molmospaces_kitchen.yaml
+#   robocommons-author --domain examples/manifests/molmospaces_kitchen.yaml --check
+
+name: example_molmospaces_kitchen
+framework: molmospaces
+preset: ithor_1
+robot: Franka
+prune_native_clutter: true
+description: MolmoSpaces FloorPlan1 kitchen with native fixtures and a donor banana.
+
+assets:
+  - class: counter
+    role: surface
+  - class: sink
+    role: prop
+  - class: microwave
+    role: prop
+    body: microwaveoven_37bc68a024364106033dc6f1f16a5c8d_1_0_0
+  - class: plate
+    role: prop
+  - class: banana
+    role: prop
+    xml_path: objects/objaverse/8c0afc988f244fbc8c929a00cbd37e12/8c0afc988f244fbc8c929a00cbd37e12.xml
+
+workspace:
+  x_range: null
+  y_range: null
+  reference_frame: table_top

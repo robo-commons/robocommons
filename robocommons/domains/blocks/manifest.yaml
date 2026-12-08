@@ -1,0 +1,75 @@
+# RoboEval tabletop block manipulation domain manifest.
+
+name: blocks
+display_name: Blocks World
+description: |
+  Tabletop block manipulation with color/label-rich cubes plus goal patches.
+  Tasks compose pyramid/stack/row/cluster arrangements using property-based
+  predicates (color, semantic labels) on cubes that share the same XML
+  geometry.
+
+framework: roboeval
+preset: bimanual_setup
+available_presets: [bimanual_setup, workbench]
+
+goal_condition_extensions:
+  arrangement: arrangement
+
+asset_capability_extensions:
+  colorable: colorable
+  readable_labels: readable_labels
+  target_zone: target_zone
+  rotatable: rotatable
+
+assets:
+  - class: Table
+    role: surface
+  - class: ColoredCube
+    role: prop
+    variants: [red, blue, green, yellow, purple, cyan]
+  - class: SemanticCube
+    role: prop
+  - class: GoalPatch
+    role: target_zone
+
+workspace:
+  x_range: [0.30, 0.88]
+  y_range: [-0.30, 0.30]
+  reference_frame: world
+
+view:
+  camera: front_overhead
+  primary_face_dir: [0.0, -1.0, 0.0]
+
+utility_modules:
+  - roboeval.utils.env_utils
+  - roboeval.utils.physics_utils
+  - roboeval.utils.cube_factory
+
+constraints:
+  - id: block_support_required_and_capped
+    description: |
+      Every block above the table surface must rest on at least one supporting
+      block; no single block may carry more than two blocks in direct contact
+      stacked above it.
+    when: always
+    requires:
+      - kind: support_count
+        target: any_block_above_surface
+        min: 1
+    forbids:
+      - kind: support_count
+        target: any_block
+        as_supporter: true
+        max: 2
+    rationale: |
+      Physical stability + canonical corpus convention. Prevents degenerate
+      Jenga-like geometry while permitting all pyramid/stack/row patterns the
+      24 hand-authored corpus tasks cover.
+
+reference_corpus:
+  - ColorGroupedCubeLineTask
+  - SortColoredBlockPilesIntoSeparatedBunches
+  - StackThreeBlocksTask
+  - RainbowPyramidBuildingTask
+  - CubeSquareArrangementTask

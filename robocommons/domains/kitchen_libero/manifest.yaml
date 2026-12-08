@@ -1,0 +1,71 @@
+# LIBERO kitchen tabletop manipulation domain using native LIBERO objects and
+# BDDL task generation.
+
+name: kitchen_libero
+display_name: LIBERO kitchen tabletop
+description: |
+  Kitchen-table manipulation on LIBERO's native kitchen scene: articulated
+  fixtures (stove, cabinet) plus movable HOPE/scanned/turbosquid objects.
+  Success is LIBERO's own BDDL goal-predicate conjunction
+  (on/in/up/open/close/turnon/turnoff).
+
+framework: libero
+
+assets:
+  - class: kitchen_table
+    role: surface
+  - class: FlatStove
+    role: surface
+  - class: WoodenCabinet
+    role: container
+  - class: MokaPot
+    role: prop
+  - class: AkitaBlackBowl
+    role: container
+  - class: Plate
+    role: prop
+  - class: Chefmate8Frypan
+    role: container
+  - class: Ketchup
+    role: prop
+  - class: Milk
+    role: prop
+  - class: Basket
+    role: container
+  - class: AlphabetSoup
+    role: prop
+  - class: BbqSauce
+    role: prop
+  - class: BlackBook
+    role: prop
+  - class: Butter
+    role: prop
+  - class: ChocolatePudding
+    role: prop
+  - class: Cookies
+    role: prop
+  - class: CreamCheese
+    role: prop
+  - class: Microwave
+    role: container
+  - class: OrangeJuice
+    role: prop
+  - class: PorcelainMug
+    role: prop
+  - class: RedCoffeeMug
+    role: prop
+  - class: WineBottle
+    role: prop
+  - class: WoodenTray
+    role: container
+  - class: YellowBook
+    role: prop
+
+workspace:
+  x_range: [-0.30, 0.30]
+  y_range: [-0.40, 0.40]
+  reference_frame: table_top
+
+constraints_nl:
+  - objects rest stably on the table, the stove cook region, or inside open containers
+  - articulated fixtures (cabinet drawers, stove knob) move only through their own joints

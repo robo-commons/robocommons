@@ -1,0 +1,1 @@
+"""LIBERO adapter: native descriptor."""

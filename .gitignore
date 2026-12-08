@@ -1,0 +1,34 @@
+# Local pipeline state, generated tasks and runtime skill links
+.robocommons/
+results/
+.claude/
+**/snapshots/
+MUJOCO_LOG.TXT
+*.log
+
+# Generated locally: framework descriptors from onboarding.
+robocommons/domains/*/robocommons_descriptor.py
+robocommons/domains/*/robocommons_descriptor.py.prev
+
+# Python environments, caches, and build products
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Editor and operating-system files
+.idea/
+.DS_Store

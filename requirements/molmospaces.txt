@@ -1,0 +1,4 @@
+# Python 3.11+. Native metadata owns simulator and resource-package versions.
+# Optional housegen, grasp, curobo and filament extras are not needed for authoring.
+-e ./thirdparty/molmospaces[mujoco]
+-e .

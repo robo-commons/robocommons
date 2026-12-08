@@ -1,0 +1,222 @@
+# MolmoSpaces FloorPlan1 fixtures and native movables, plus donor MJCFs from
+# the native THOR/Objaverse libraries.
+
+name: kitchen_molmo
+display_name: MolmoSpaces ithor kitchen
+description: |
+  Kitchen manipulation in MolmoSpaces FloorPlan1 (ithor_1), with its native
+  fixtures and movable objects. Declared donor MJCFs add food, dishes,
+  containers and utensils from MolmoSpaces' own THOR/Objaverse libraries.
+
+framework: molmospaces
+preset: ithor_1
+robot: Franka
+prune_native_clutter: true
+
+assets:
+  - class: counter
+    role: surface
+  - class: apple
+    role: prop
+  - class: plate
+    role: prop
+  - class: mug
+    role: prop
+  - class: bowl
+    role: prop
+  - class: tomato
+    role: prop
+  - class: bread
+    role: prop
+  - class: lettuce
+    role: prop
+  - class: potato
+    role: prop
+    body: Irishpotato_98dee472f1cf0a95c9fbc734935c5ea3_1_0_0
+  - class: egg
+    role: prop
+  - class: cup
+    role: prop
+  - class: butterknife
+    role: prop
+  - class: spoon
+    role: prop
+  - class: fork
+    role: prop
+  - class: spatula
+    role: prop
+  - class: pan
+    role: prop
+    body: cookingpan_40b409723635cb780abf0ec96274d5c8_1_0_0
+  - class: saltshaker
+    role: prop
+  - class: peppershaker
+    role: prop
+  - class: bottle
+    role: prop
+  - class: winebottle
+    role: prop
+  - class: sponge
+    role: prop
+  - class: ashcan
+    role: prop
+  - class: toaster
+    role: prop
+  - class: microwave
+    role: prop
+    body: microwaveoven_37bc68a024364106033dc6f1f16a5c8d_1_0_0
+  - class: refrigerator
+    role: prop
+  - class: dishwasher
+    role: prop
+  - class: oven_5
+    role: prop
+    body: oven_588514d9b7194ff8509ced4f3f34adb0_1_0_0
+  - class: drawer_72e4
+    role: prop
+    body: drawer_72e4c03d9599586e003dc8b46b6dfc5f_1_0_0
+  - class: cabinet_a569
+    role: prop
+    body: cabinet_a569e796694840d3ed7400a48f47fa9f_1_0_0
+  - class: sink
+    role: prop
+  - class: shelf
+    role: prop
+  - class: soapdispenser
+    role: prop
+  - class: book
+    role: prop
+
+  # Native-library donors relative to MolmoSpaces ASSETS_DIR.
+  - class: alarmclock
+    role: prop
+    xml_path: objects/thor/Bedroom Objects/AlarmClock/Prefabs/Alarm_Clock_1/Alarm_Clock_1.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: banana
+    role: prop
+    xml_path: objects/objaverse/8c0afc988f244fbc8c929a00cbd37e12/8c0afc988f244fbc8c929a00cbd37e12.xml
+  - class: basket
+    role: prop
+    xml_path: objects/objaverse/bfd8ab62a3a749628a982218b19c2d40/bfd8ab62a3a749628a982218b19c2d40.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: bread_slice
+    role: prop
+    xml_path: objects/objaverse/a87a69075203401cb6a7e42bb8743aa0/a87a69075203401cb6a7e42bb8743aa0.xml
+    rest_quat: [1.0, 0.0, 0.0, 0.0]
+  - class: bread_slice_rustic
+    role: prop
+    xml_path: objects/objaverse/4a13c0429e35454391c9c79a1361caa1/4a13c0429e35454391c9c79a1361caa1.xml
+    rest_quat: [0.7071068, 0.7071068, 0.0, 0.0]
+  - class: can
+    role: prop
+    xml_path: objects/objaverse/8231fffef92d46f7ad656b773cb7486a/8231fffef92d46f7ad656b773cb7486a.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: cheese
+    role: prop
+    xml_path: objects/objaverse/b945c8c26cf540229510b7d9e65f98c7/b945c8c26cf540229510b7d9e65f98c7.xml
+    rest_quat: [0.9898816, -0.0651111, 0.0397061, -0.1196592]
+  - class: cookie
+    role: prop
+    xml_path: objects/objaverse/e7b91ab91a114e0296f06763e194ffc3/e7b91ab91a114e0296f06763e194ffc3.xml
+    rest_quat: [0.9973521, 0.0719156, -0.0107258, 0.0013622]
+  - class: croissant
+    role: prop
+    xml_path: objects/objaverse/0504e573799544dbb98ae77c7c1a149a/0504e573799544dbb98ae77c7c1a149a.xml
+    rest_quat: [0.9913498, 0.130486, -0.0127141, 0.0061016]
+  - class: cupcake
+    role: prop
+    xml_path: objects/objaverse/ebea301a211342ae8058a06c99384c86/ebea301a211342ae8058a06c99384c86.xml
+    rest_quat: [0.7096577, 0.7045043, 0.0053906, -0.0055329]
+  - class: deep_bowl
+    role: prop
+    xml_path: objects/thor/Kitchen Objects/Bowl/Prefabs/Bowl_2/Bowl_2.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: donut
+    role: prop
+    xml_path: objects/objaverse/673c6d47802a4ebe8b5578472fcb81c0/673c6d47802a4ebe8b5578472fcb81c0.xml
+    rest_quat: [-0.6439689, 0.6921775, 0.2550139, -0.2028849]
+  - class: jar
+    role: prop
+    xml_path: objects/objaverse/50f676e0b0dc4931b2f95ea7fde295e4/50f676e0b0dc4931b2f95ea7fde295e4.xml
+    rest_quat: [0.7071417, 0.7070678, 0.0018294, -0.0015536]
+  - class: ladle
+    role: prop
+    xml_path: objects/thor/Kitchen Objects/Ladle/Prefabs/Ladle_3/Ladle_3.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: lemon
+    role: prop
+    xml_path: objects/objaverse/ac3b7ab28bae4782841457e6ea6f957c/ac3b7ab28bae4782841457e6ea6f957c.xml
+    rest_quat: [0.9779235, -0.208733, 0.0061039, 0.0076697]
+  - class: marker
+    role: prop
+    xml_path: objects/objaverse/be34b3e0b8e44511b6c3bccb76a472d2/be34b3e0b8e44511b6c3bccb76a472d2.xml
+    rest_quat: [0.7074435, 0.7067622, 0.0020894, -0.0025559]
+  - class: mushroom
+    role: prop
+    xml_path: objects/objaverse/b5206d479baa4981802e71ca506c1489/b5206d479baa4981802e71ca506c1489.xml
+    rest_quat: [0.7944124, -0.3734752, -0.1484852, 0.4553871]
+  - class: notebook
+    role: prop
+    xml_path: objects/objaverse/27178a89bd744a65af64da4089d1b2ee/27178a89bd744a65af64da4089d1b2ee.xml
+    rest_quat: [0.9998793, -0.0001285, -0.0155279, -0.0004388]
+  - class: onion
+    role: prop
+    xml_path: objects/objaverse/f495b575f87441429349810173aba054/f495b575f87441429349810173aba054.xml
+    rest_quat: [0.7503484, -0.1719649, -0.5950641, 0.2308767]
+  - class: pen
+    role: prop
+    xml_path: objects/thor/Bedroom Objects/Pen/Prefabs/Pen_1/Pen_1.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: pencil
+    role: prop
+    xml_path: objects/thor/Bedroom Objects/Pencil/Prefabs/Pencil_1/Pencil_1.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: pitcher
+    role: prop
+    xml_path: objects/objaverse/57430e5ded9448368640e2ca5b3fa21d/57430e5ded9448368640e2ca5b3fa21d.xml
+    rest_quat: [0.7237628, 0.6899906, 0.005528, -0.0070646]
+  - class: platter
+    role: prop
+    xml_path: objects/thor/Kitchen Objects/Plate/Prefabs/Plate_3/Plate_3.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: pot
+    role: prop
+    xml_path: objects/thor/Kitchen Objects/Pot/Prefabs/Pot_6/Pot_6.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: rolling_pin
+    role: prop
+    xml_path: objects/objaverse/02f08d1065754953910dda1dabce48df/02f08d1065754953910dda1dabce48df.xml
+    rest_quat: [0.5974981, -0.8018703, 0.0001642, 0.0001972]
+  - class: sandwich
+    role: prop
+    xml_path: objects/objaverse/febf4347e29648108d2201a116d5422f/febf4347e29648108d2201a116d5422f.xml
+    rest_quat: [0.6908408, 0.7217368, 0.0312524, -0.0292981]
+  - class: small_bowl
+    role: prop
+    xml_path: objects/thor/Kitchen Objects/Bowl/Prefabs/Bowl_28/Bowl_28.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: soapbar
+    role: prop
+    xml_path: objects/thor/Bathroom Objects/SoapBar/Prefabs/Soap_Bar_1/Soap_Bar_1.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+  - class: teacup
+    role: prop
+    xml_path: objects/objaverse/44651f3242bb42bfbc27c7205ff609ce/44651f3242bb42bfbc27c7205ff609ce.xml
+    rest_quat: [0.6900915, 0.7236111, 0.0089799, -0.0089438]
+  - class: teapot
+    role: prop
+    xml_path: objects/objaverse/40ca3d26605c42529080f93cb7678376/40ca3d26605c42529080f93cb7678376.xml
+    rest_quat: [0.7071432, 0.7070703, -0.0002777, 0.0002159]
+  - class: tongs
+    role: prop
+    xml_path: objects/objaverse/8789fa0dc0ed4572b957e3980e0c2179/8789fa0dc0ed4572b957e3980e0c2179.xml
+    rest_quat: [0.708507, 0.6987408, -0.0418463, -0.0895993]
+  - class: tray
+    role: prop
+    xml_path: objects/objaverse/022a9d6eac844d36986a35e63cf9b5e1/022a9d6eac844d36986a35e63cf9b5e1.xml
+    rest_quat: [0.7071068, 0.7071068, 0, 0]
+
+workspace:
+  x_range: null
+  y_range: null
+  reference_frame: table_top

@@ -1,0 +1,9 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md requirements.txt
+recursive-include robocommons *.py *.md *.yaml *.json
+recursive-include requirements *.txt
+recursive-include docs *.md *.jpg
+recursive-include examples *.yaml
+recursive-include scripts *.sh
+recursive-include thirdparty/patches *.patch
+include scripts/check_native_tools.py scripts/install_molmospaces_assets.py
+recursive-exclude robocommons/domains robocommons_descriptor.py robocommons_descriptor.py.prev

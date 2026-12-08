@@ -1,0 +1,120 @@
+# Kitchen asset availability; each task selects its scene and required assets.
+name: kitchen
+display_name: Kitchen Counter
+description: |
+  Tabletop kitchen-item manipulation (plates, mugs, pans, pots, cutlery,
+  apples). Tasks compose dinner-set-up / pour-into / arrange-cutlery patterns
+  with property-based predicates on item categories.
+
+framework: roboeval
+preset: counter_workspace
+# Native scene layouts; selected fixtures resolve from the preset.
+available_presets: [counter_workspace, bimanual_setup,
+                    cabinet_door, counter_base_wall_1x1,
+                    counter_dishwasher_wall_cabinet]
+
+assets:
+  - class: Table
+    role: surface
+  - class: Dishwasher
+    role: container
+  - class: BaseCabinet
+    role: container
+  - class: WallCabinet
+    role: container
+  - class: Plate
+    role: prop
+  - class: Mug
+    role: prop
+  - class: BreakfastTray
+    role: prop
+  - class: Pan
+    role: prop
+  - class: Pot
+    role: prop
+  - class: Spatula
+    role: tool
+  - class: Fork
+    role: tool
+  - class: Knife
+    role: tool
+  - class: Spoon
+    role: tool
+  - class: Apple
+    role: prop
+  - class: Bin
+    role: prop
+  - class: Microwave
+    role: prop
+  - class: Toaster
+    role: prop
+  # Native XML donors use the framework asset root and measured geometry.
+  - class: KitchenPot
+    role: prop
+    xml_path: partnet/kitchenpot/mobility.xml
+  - class: Stapler
+    role: prop
+    xml_path: partnet/stapler/mobility.xml
+  # Native YCB scan donors.
+  - class: YcbBanana
+    role: prop
+    xml_path: ycb/011_banana/model.xml
+  - class: YcbMustardBottle
+    role: prop
+    xml_path: ycb/006_mustard_bottle/model.xml
+  - class: YcbCrackerBox
+    role: prop
+    xml_path: ycb/003_cracker_box/model.xml
+  - class: YcbTomatoSoupCan
+    role: prop
+    xml_path: ycb/005_tomato_soup_can/model.xml
+  - class: YcbSugarBox
+    role: prop
+    xml_path: ycb/004_sugar_box/model.xml
+  - class: YcbMasterChefCan
+    role: prop
+    xml_path: ycb/002_master_chef_can/model.xml
+  - class: YcbTunaFishCan
+    role: prop
+    xml_path: ycb/007_tuna_fish_can/model.xml
+  - class: YcbPottedMeatCan
+    role: prop
+    xml_path: ycb/010_potted_meat_can/model.xml
+  - class: YcbStrawberry
+    role: prop
+    xml_path: ycb/012_strawberry/model.xml
+  - class: YcbLemon
+    role: prop
+    xml_path: ycb/014_lemon/model.xml
+  - class: YcbPear
+    role: prop
+    xml_path: ycb/016_pear/model.xml
+  - class: YcbOrange
+    role: prop
+    xml_path: ycb/017_orange/model.xml
+  - class: YcbPitcher
+    role: prop
+    xml_path: ycb/019_pitcher_base/model.xml
+  - class: YcbBleachCleanser
+    role: prop
+    xml_path: ycb/021_bleach_cleanser/model.xml
+  - class: YcbBowl
+    role: prop
+    xml_path: ycb/024_bowl/model.xml
+  - class: YcbSponge
+    role: tool
+    xml_path: ycb/026_sponge/model.xml
+
+# Placement window for the default counter_workspace preset.
+workspace:
+  x_range: [0.30, 0.88]
+  y_range: [-0.45, 0.45]
+  reference_frame: world
+
+view:
+  camera: front_overhead
+  primary_face_dir: [0.0, -1.0, 0.0]
+
+constraints: []
+
+reference_corpus: []

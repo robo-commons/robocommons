@@ -1,0 +1,63 @@
+diff --git a/molmo_spaces/evaluation/benchmark_schema.py b/molmo_spaces/evaluation/benchmark_schema.py
+index eb029e9..23dd061 100644
+--- a/molmo_spaces/evaluation/benchmark_schema.py
++++ b/molmo_spaces/evaluation/benchmark_schema.py
+@@ -53,6 +53,11 @@ class RobotSpec(BaseModel):
+     # Initial joint positions per move group (e.g. {"arm": [...], "gripper": [...]})
+     init_qpos: dict[str, list[float]]
+ 
++    # Optional mount platform size [x, y, height]; when set it overrides the
++    # runtime robot_config.base_size so the arm root mounts at the episode's
++    # measured work-surface height (fixed-base export, 2026-08-05).
++    base_size: list[float] | None = None
++
+ 
+ class RobotMountedCameraSpec(BaseModel):
+     """Specification for a camera mounted on the robot."""
+diff --git a/molmo_spaces/tasks/json_eval_task_sampler.py b/molmo_spaces/tasks/json_eval_task_sampler.py
+index 7e5770d..fd5384f 100644
+--- a/molmo_spaces/tasks/json_eval_task_sampler.py
++++ b/molmo_spaces/tasks/json_eval_task_sampler.py
+@@ -262,6 +262,17 @@ class JsonEvalTaskSampler(BaseMujocoTaskSampler):
+         if exp_config.robot_config.action_noise_config is not None:
+             exp_config.robot_config.action_noise_config.enabled = False
+ 
++        # Apply the episode's measured mount platform, when provided — the
++        # spec author sized it so the arm root sits at the work-surface
++        # height (fixed-base export, 2026-08-05). Must land BEFORE
++        # super().__init__() builds the scene with the robot.
++        spec_base_size = getattr(episode_spec.robot, "base_size", None)
++        if "base_size" in episode_spec.robot.model_fields_set:
++            # Explicit null means no pedestal; an omitted legacy field keeps
++            # the native default. Do not collapse these distinct constructors.
++            exp_config.robot_config.base_size = (
++                None if spec_base_size is None else [float(v) for v in spec_base_size])
++
+         # Apply robot-specific evaluation overrides. This is a little hacky, so use sparingly.
+         if exp_config.eval_runtime_params and exp_config.eval_runtime_params.robot_override_fn:
+             exp_config.eval_runtime_params.robot_override_fn(episode_spec, exp_config)
+diff --git a/molmo_spaces/utils/distance_transform_utils.py b/molmo_spaces/utils/distance_transform_utils.py
+index bfa2e6c..4d765d9 100644
+--- a/molmo_spaces/utils/distance_transform_utils.py
++++ b/molmo_spaces/utils/distance_transform_utils.py
+@@ -3,7 +3,11 @@ from itertools import chain
+ import networkx as nx
+ import numpy as np
+ from scipy.ndimage import distance_transform_edt
+-from skimage.draw import line
++
++# skimage deferred into get_segment_cost: this module rides the
++# configs import chain (policy_configs -> astar_planner), and a
++# module-level skimage import makes EVERY molmo_spaces consumer —
++# including ones that never plan a path — require scikit-image.
+ 
+ 
+ def make_distance_transform(grid, grid_spacing=None, max_distance_to_obstacle=0.75):
+@@ -25,6 +29,7 @@ def get_pixel_cost(cost, p):
+ 
+ 
+ def get_segment_cost(cost, p1, p2):
++    from skimage.draw import line
+     seg_cost = cost[line(round(p1[0]), round(p1[1]), round(p2[0]), round(p2[1]))]
+     return seg_cost.sum(), seg_cost.max()
+ 

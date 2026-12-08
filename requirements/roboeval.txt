@@ -1,0 +1,5 @@
+# Python 3.10, from the RoboCommons checkout. RoboEval's own metadata pins MuJoCo, NumPy and dm_control.
+-e ./thirdparty/RoboEval
+-e .
+# OpenCV 4.12+ requires NumPy 2, conflicting with the native NumPy 1.26 pin.
+opencv-python<4.12

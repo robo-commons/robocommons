@@ -1,0 +1,72 @@
+# Declarative per-tool resource policy consumed by robocommons/core/sandbox.py via
+# `load_sandbox_manifest()` + `resolve_sandbox_config(tool_name, profile=...)`.
+#
+# Resolution order (lowest → highest precedence):
+#   1. `defaults` — the floor for every tool
+#   2. `tools.<tool_name>` — per-tool overrides
+#   3. `profiles.<profile>._global` — profile-wide knobs (selected by
+#      `ROBOCOMMONS_SANDBOX_PROFILE` env var or `profile=` kwarg)
+#   4. `profiles.<profile>.tools.<tool_name>` — profile-scoped per-tool overrides
+#   5. `overrides=SandboxConfig(...)` — runtime kwargs on the resolve call
+#
+# Field semantics map 1:1 onto SandboxConfig:
+#   cpu_seconds       : RLIMIT_CPU soft+hard cap (seconds)
+#   memory_mb         : RLIMIT_AS cap in MB (best-effort on macOS)
+#   wall_timeout_seconds : parent-enforced wall clock (float seconds)
+#   max_subprocesses  : RLIMIT_NPROC cap (0 = skip)
+#   network           : "allow" | "deny"   — advisory; informs env_overrides
+#   allow_write_dirs  : list[str] of absolute path prefixes the tool may write
+#                       to outside the sandbox cwd; advisory only at this layer
+#
+# Every tool declares cpu_seconds + memory_mb. Missing fields fall back to
+# `defaults`, never silently to SandboxConfig() in-code defaults.
+
+defaults:
+  cpu_seconds: 30
+  memory_mb: 4096
+  wall_timeout_seconds: 60.0
+  max_subprocesses: 0
+  network: deny
+  allow_write_dirs: []
+
+tools:
+  simulate_initial_state:
+    cpu_seconds: 30
+    memory_mb: 4096
+    wall_timeout_seconds: 60.0
+    network: deny
+
+  simulate_goal_state:
+    cpu_seconds: 30
+    memory_mb: 4096
+    wall_timeout_seconds: 60.0
+    network: deny
+
+  run_episode:
+    cpu_seconds: 60
+    memory_mb: 8192
+    wall_timeout_seconds: 120.0
+    network: deny
+
+profiles:
+  tight:
+    _global:
+      cpu_seconds: 15
+      memory_mb: 2048
+      wall_timeout_seconds: 30.0
+      max_subprocesses: 0
+      network: deny
+
+  relaxed:
+    _global:
+      cpu_seconds: 120
+      memory_mb: 8192
+      wall_timeout_seconds: 240.0
+      network: deny
+
+  debug:
+    _global:
+      cpu_seconds: 300
+      memory_mb: 8192
+      wall_timeout_seconds: 600.0
+      network: allow

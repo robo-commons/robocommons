@@ -1,0 +1,74 @@
+{
+  "table_surface_z": 0.95,
+  "ColoredCube": {
+    "half_extents": [0.02, 0.02, 0.02],
+    "full_size": [0.04, 0.04, 0.04],
+    "base_z": 0.97,
+    "stacking_z_increment": 0.04,
+    "min_spacing": 0.05,
+    "workspace_x": [0.40, 0.70],
+    "workspace_y": [-0.25, 0.25],
+    "frame_spec": {
+      "default_quaternion": [1.0, 0.0, 0.0, 0.0],
+      "stable_poses": [[1.0, 0.0, 0.0, 0.0]],
+      "face_dir_by_view": {},
+      "coordinate_axes": {"up": [0, 0, 1], "forward": [1, 0, 0], "right": [0, -1, 0]}
+    }
+  },
+  "SemanticCube": {
+    "half_extents": [0.02, 0.02, 0.02],
+    "full_size": [0.04, 0.04, 0.04],
+    "base_z": 0.97,
+    "stacking_z_increment": 0.04,
+    "min_spacing": 0.05,
+    "workspace_x": [0.40, 0.70],
+    "workspace_y": [-0.25, 0.25],
+    "frame_spec": {
+      "default_quaternion": [1.0, 0.0, 0.0, 0.0],
+      "stable_poses": [[1.0, 0.0, 0.0, 0.0]],
+      "face_dir_by_view": {
+        "top": [0, 0, 1],
+        "front": [1, 0, 0],
+        "back": [-1, 0, 0],
+        "left": [0, 1, 0],
+        "right": [0, -1, 0],
+        "bottom": [0, 0, -1]
+      },
+      "coordinate_axes": {"up": [0, 0, 1], "forward": [1, 0, 0], "right": [0, -1, 0]}
+    }
+  },
+  "SmallCube": {
+    "half_extents": [0.01, 0.01, 0.01],
+    "full_size": [0.02, 0.02, 0.02],
+    "base_z": 0.96,
+    "stacking_z_increment": 0.02,
+    "min_spacing": 0.03,
+    "workspace_x": [0.38, 0.72],
+    "workspace_y": [-0.28, 0.28]
+  },
+  "GoalPatch": {
+    "half_extents": [0.05, 0.05, 0.001],
+    "full_size": [0.10, 0.10, 0.002],
+    "base_z": 0.951,
+    "stacking_z_increment": 0.0,
+    "min_spacing": 0.15,
+    "workspace_x": [0.35, 0.75],
+    "workspace_y": [-0.30, 0.30],
+    "collision_notes": "GoalPatch is a thin flat marker (2mm). Objects placed on a GoalPatch may still collide with the table surface below. For _success() checks use block.is_colliding(patch.collider) for zone membership — do NOT require separate table contact when objects are on patches. Use patch.collider (not patch directly) for collision direction. IMPORTANT API: use set_position() to place patches, but use patch.body.get_position() to READ position (get_position() does not exist on Prop directly).",
+    "frame_spec": {
+      "default_quaternion": [1.0, 0.0, 0.0, 0.0],
+      "stable_poses": [[1.0, 0.0, 0.0, 0.0]],
+      "face_dir_by_view": {},
+      "coordinate_axes": {"up": [0, 0, 1], "forward": [1, 0, 0], "right": [0, -1, 0]}
+    }
+  },
+  "Table": {
+    "half_extents": [0.40, 0.30, 0.475],
+    "full_size": [0.80, 0.60, 0.95],
+    "base_z": 0.0,
+    "stacking_z_increment": 0.0,
+    "min_spacing": 0.0,
+    "workspace_x": [0.35, 0.75],
+    "workspace_y": [-0.30, 0.30]
+  }
+}

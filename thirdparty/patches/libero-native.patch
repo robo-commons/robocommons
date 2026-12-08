@@ -1,0 +1,100 @@
+diff --git a/libero/libero/envs/bddl_base_domain.py b/libero/libero/envs/bddl_base_domain.py
+index 0aa0f0c..8a49b45 100644
+--- a/libero/libero/envs/bddl_base_domain.py
++++ b/libero/libero/envs/bddl_base_domain.py
+@@ -98,6 +98,9 @@ class BDDLBaseDomain(SingleArmEnv):
+             self.object_property_initializers = object_property_initializers
+         else:
+             self.object_property_initializers = list()
++        self._provided_object_property_initializers = tuple(
++            self.object_property_initializers
++        )
+
+         # Keep track of movable objects in the tasks
+         self.objects_dict = {}
+@@ -394,6 +397,10 @@ class BDDLBaseDomain(SingleArmEnv):
+             self.model.merge_assets(fixture)
+
+     def _setup_placement_initializer(self, mujoco_arena):
++        # Rebuild BDDL-derived properties with the model, preserving caller samplers.
++        self.object_property_initializers = list(
++            self._provided_object_property_initializers
++        )
+         self.placement_initializer = SequentialCompositeSampler(name="ObjectSampler")
+         self.conditional_placement_initializer = SiteSequentialCompositeSampler(
+             name="ConditionalSiteSampler"
+diff --git a/tests/test_object_property_initializers.py b/tests/test_object_property_initializers.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_object_property_initializers.py
+@@ -0,0 +1,70 @@
++"""Native property samplers are rebuilt once per loaded model.
++
++Run with LIBERO's installed native dependencies: python this_file.py
++No generated task, generator package, renderer, or policy is required.
++"""
++import signal
++import unittest
++from pathlib import Path
++
++import numpy as np
++from libero.libero import get_libero_path
++from libero.libero.envs.env_wrapper import ControlEnv
++from libero.libero.envs.regions.object_property_sampler import TurnOnOffSampler
++
++
++class PropertyInitializerResetTests(unittest.TestCase):
++    def check_repeated_reset(self, supplied):
++        bddl = Path(get_libero_path("bddl_files")) / "libero_90" / (
++            "KITCHEN_SCENE8_turn_off_the_stove.bddl"
++        )
++        env = None
++        originals = tuple(supplied or ())
++        def timeout(signum, frame):
++            raise TimeoutError("Native repeated-reset regression exceeded 120 seconds")
++        previous_handler = signal.signal(signal.SIGALRM, timeout)
++        signal.alarm(120)
++        try:
++            env = ControlEnv(str(bddl), has_renderer=False,
++                             has_offscreen_renderer=False, use_camera_obs=False,
++                             initialization_noise=None,
++                             object_property_initializers=supplied)
++            self.assertTrue(env.env.hard_reset)  # Exercise the native default.
++            expected = 1 + len(originals)  # One BDDL Turnon sampler.
++            self.assertEqual(len(env.env.object_property_initializers), expected)
++            states = []
++            for seed in (0, 1, 0):
++                env.seed(seed)
++                env.reset()
++                self.assertEqual(len(env.env.object_property_initializers), expected)
++                self.assertEqual(tuple(supplied or ()), originals)
++                for index, original in enumerate(originals):
++                    self.assertIs(env.env.object_property_initializers[index], original)
++                states.append(np.concatenate((
++                    np.array(env.sim.data.qpos),
++                    np.array(env.sim.model.body_pos).ravel(),
++                    np.array(env.sim.model.body_quat).ravel(),
++                )))
++            np.testing.assert_allclose(states[0], states[2], rtol=0, atol=1e-6)
++            self.assertFalse(np.allclose(states[0], states[1], rtol=0, atol=1e-6))
++        finally:
++            signal.alarm(5)
++            try:
++                if env is not None:
++                    env.close()
++            finally:
++                signal.alarm(0)
++                signal.signal(signal.SIGALRM, previous_handler)
++
++    def test_bddl_property_sampler_does_not_accumulate(self):
++        self.check_repeated_reset(None)
++
++    def test_caller_property_sampler_is_preserved_once(self):
++        supplied = [TurnOnOffSampler(
++            name="flat_stove_1", state_type="turnon", joint_ranges=(value, value)
++        ) for value in (1.5, 1.6)]
++        self.check_repeated_reset(supplied)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,30 @@
+# RoboEval tabletop with three colored cubes, a plate and a YCB banana.
+# Relative xml_path values resolve against RoboEval's asset folder,
+# thirdparty/RoboEval/roboeval/envs/xmls/. The banana needs the YCB download
+# from the RoboEval setup steps.
+#
+#   conda activate robocommons-roboeval
+#   robocommons-author --domain examples/manifests/roboeval_tabletop.yaml --check
+
+name: example_roboeval_tabletop
+framework: roboeval
+preset: bimanual_setup
+description: Tabletop manipulation with colored cubes, a plate and a banana.
+
+assets:
+  - class: Table
+    role: surface
+  - class: ColoredCube
+    role: prop
+    count: 3
+    variants: [red, blue, green]
+  - class: Plate
+    role: prop
+  - class: YcbBanana
+    role: prop
+    xml_path: ycb/011_banana/model.xml
+
+workspace:
+  x_range: [0.30, 0.88]
+  y_range: [-0.30, 0.30]
+  reference_frame: world
